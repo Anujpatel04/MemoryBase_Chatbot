@@ -1,8 +1,6 @@
 # Memory-Based Chatbot
 
-A production-ready FastAPI chatbot with JWT auth, short-term context in Redis, and long-term memory stored in Pinecone.
-
-> Note: This project is part of the Anuj-AI-ML-Lab repository.
+Production-ready FastAPI chatbot with short-term context in Redis and long-term memory stored in Pinecone.
 
 ## Architecture
 
@@ -16,63 +14,29 @@ User Message
 
 ## Features
 
-- JWT authentication with access and refresh tokens
 - Short-term conversation memory in Redis (last N messages)
 - Long-term semantic memory in Pinecone (goals, preferences, constraints)
 - OpenAI chat + embeddings
 - Background memory extraction for responsiveness
 
-## Run the stack
+## Quick start
 
-Install backend dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Configure environment variables:
-
-Copy `example.env` to `.env` and update values.
-
-Start backend:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Start frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Docker Compose:
+1. Create `.env` with required values (see `docker-compose.yml` for the full list).
+2. Run the stack:
 
 ```bash
 docker-compose up --build
 ```
 
+Frontend: `http://localhost:5173`  
+API docs: `http://localhost:8000/docs`
+
 ## API Usage
 
-`POST /auth/register`
-
-`POST /auth/login`
-
-`POST /auth/register`
-
-`POST /auth/login`
-
-`POST /auth/refresh`
-
-`POST /chat`
-
-`POST /chat/stream`
-
-`GET /conversations`
-
-`GET /conversations/{id}`
+`POST /chat`  
+`POST /chat/stream`  
+`GET /conversations?user_id={user_id}`  
+`GET /conversations/{id}?user_id={user_id}`
 
 Request:
 ```json
@@ -107,7 +71,6 @@ Response:
 ## Frontend
 
 - React + TypeScript + TailwindCSS
-- Auth-protected routes
 - Chat UI with streaming responses
 - Markdown rendering and code highlighting
 - Auto-scroll and loading states
