@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+openai
+pinecone
+python-dotenv
+requests
+redis
+python-jose
+passlib[bcrypt]
+pydantic-settings

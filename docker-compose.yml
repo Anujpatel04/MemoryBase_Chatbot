@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_CHAT_MODEL=${OPENAI_CHAT_MODEL}
+      - OPENAI_EMBED_MODEL=${OPENAI_EMBED_MODEL}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_INDEX=${PINECONE_INDEX}
+      - PINECONE_HOST=${PINECONE_HOST}
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ALGORITHM=${JWT_ALGORITHM}
+      - JWT_ACCESS_MINUTES=${JWT_ACCESS_MINUTES}
+      - JWT_REFRESH_DAYS=${JWT_REFRESH_DAYS}
+      - SHORT_TERM_LIMIT=${SHORT_TERM_LIMIT}
+      - MEMORY_TOP_K=${MEMORY_TOP_K}
+      - MEMORY_TTL_DAYS=${MEMORY_TTL_DAYS}
+      - PINECONE_VECTOR_DIM=${PINECONE_VECTOR_DIM}
+    depends_on:
+      - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_BASE=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
